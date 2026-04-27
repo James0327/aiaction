@@ -1,0 +1,23 @@
+specs/001-todo-core/tasks.md
+  293fb66421f1cb05 1-255
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "1458b01bc2545edec7a774fd47419904108190cd",
+  "prompts": {
+    "293fb66421f1cb05": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019dcd6f-4f6d-7942-9862-13d38fceca9e",
+        "model": "gpt-5.5"
+      },
+      "human_author": "james.guo",
+      "messages": [],
+      "total_additions": 255,
+      "total_deletions": 0,
+      "accepted_lines": 255,
+      "overriden_lines": 0
+    }
+  }
+}
