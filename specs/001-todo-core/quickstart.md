@@ -67,3 +67,36 @@ DROP TABLE IF EXISTS sys_todo;
 
 For production-like data, rollback application deployment first, then preserve `sys_todo` for
 inspection unless an approved data rollback plan exists.
+
+## Implementation Verification Record
+
+### Backend Tests
+
+Command attempted on 2026-04-27:
+
+```powershell
+$env:JAVA_HOME='D:\Program Files\Java\jdk-21'
+$env:Path="$env:JAVA_HOME\bin;$env:Path"
+mvn test
+```
+
+Result: passed. Maven ran on Java 21.0.7 with 18 tests, 0 failures, 0 errors, and 0 skipped.
+
+### Frontend Tests
+
+Commands attempted on 2026-04-27:
+
+```powershell
+npm install
+npm test -- --runInBand
+```
+
+Result: `npm test` was blocked because dependencies were not installed; `npm install` timed out
+on the first attempt. A second `npm install` reached dependency installation but failed while
+validating `node_modules/@esbuild/win32-x64/esbuild.exe` with `EFTYPE` on Node.js v24.14.0. Re-run
+after clearing npm cache or using a supported Node.js LTS installation, then run `npm test`.
+
+### Manual CRUD Validation
+
+Not executed in this environment because frontend dependency installation is blocked by the local
+Node/esbuild toolchain state above.

@@ -41,6 +41,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TodoPageResponse"
+              examples:
+                success:
+                  value:
+                    code: 200
+                    message: success
+                    data:
+                      records:
+                        - id: 1
+                          title: Write plan
+                          description: Draft implementation plan
+                          dueTime: "2026-04-28T18:00:00"
+                          priority: HIGH
+                          status: NOT_COMPLETED
+                          createdAt: "2026-04-27T10:00:00"
+                          updatedAt: "2026-04-27T10:00:00"
+                      total: 1
+                      page: 1
+                      pageSize: 10
     post:
       summary: Create a todo
       requestBody:
@@ -56,6 +74,20 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TodoResponse"
+              examples:
+                success:
+                  value:
+                    code: 200
+                    message: success
+                    data:
+                      id: 1
+                      title: Write plan
+                      description: Draft implementation plan
+                      dueTime: "2026-04-28T18:00:00"
+                      priority: HIGH
+                      status: NOT_COMPLETED
+                      createdAt: "2026-04-27T10:00:00"
+                      updatedAt: "2026-04-27T10:00:00"
   /api/todos/{id}:
     put:
       summary: Update todo content
@@ -74,6 +106,20 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TodoResponse"
+              examples:
+                success:
+                  value:
+                    code: 200
+                    message: success
+                    data:
+                      id: 1
+                      title: Updated plan
+                      description: Updated description
+                      dueTime: "2026-04-29T18:00:00"
+                      priority: MEDIUM
+                      status: NOT_COMPLETED
+                      createdAt: "2026-04-27T10:00:00"
+                      updatedAt: "2026-04-27T11:00:00"
     delete:
       summary: Delete a todo
       parameters:
@@ -85,6 +131,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/EmptyResponse"
+              examples:
+                success:
+                  value:
+                    code: 200
+                    message: success
+                    data: null
   /api/todos/{id}/complete:
     patch:
       summary: Mark a todo as completed
@@ -97,6 +149,20 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TodoResponse"
+              examples:
+                success:
+                  value:
+                    code: 200
+                    message: success
+                    data:
+                      id: 1
+                      title: Write plan
+                      description: Draft implementation plan
+                      dueTime: "2026-04-28T18:00:00"
+                      priority: HIGH
+                      status: COMPLETED
+                      createdAt: "2026-04-27T10:00:00"
+                      updatedAt: "2026-04-27T12:00:00"
 components:
   parameters:
     TodoId:

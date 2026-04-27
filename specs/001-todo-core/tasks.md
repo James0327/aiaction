@@ -25,12 +25,12 @@ for service/controller flows, and quickstart.md captures manual end-to-end valid
 
 **Purpose**: Initialize the backend, frontend, and database structure needed by all stories.
 
-- [ ] T001 Create backend Spring Boot 3 project structure in backend/
-- [ ] T002 Create frontend Vue 3 + Vite + TypeScript project structure in frontend/
-- [ ] T003 [P] Configure backend dependencies for Spring Boot 3, MyBatis Plus, MySQL driver, validation, and test support in backend/pom.xml
-- [ ] T004 [P] Configure frontend dependencies for Vue 3, Vite, Pinia, Element Plus, HTTP client, and test tooling in frontend/package.json
-- [ ] T005 [P] Create database migration directory and baseline migration file in database/migrations/V001__create_sys_todo.sql
-- [ ] T006 [P] Configure backend application datasource and MyBatis Plus settings in backend/src/main/resources/application.yml
+- [x] T001 Create backend Spring Boot 3 project structure in backend/
+- [x] T002 Create frontend Vue 3 + Vite + TypeScript project structure in frontend/
+- [x] T003 [P] Configure backend dependencies for Spring Boot 3, MyBatis Plus, MySQL driver, validation, and test support in backend/pom.xml
+- [x] T004 [P] Configure frontend dependencies for Vue 3, Vite, Pinia, Element Plus, HTTP client, and test tooling in frontend/package.json
+- [x] T005 [P] Create database migration directory and baseline migration file in database/migrations/V001__create_sys_todo.sql
+- [x] T006 [P] Configure backend application datasource and MyBatis Plus settings in backend/src/main/resources/application.yml
 
 ---
 
@@ -40,19 +40,19 @@ for service/controller flows, and quickstart.md captures manual end-to-end valid
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T007 Create sys_todo table SQL with explicit columns, constraints, and indexes in database/migrations/V001__create_sys_todo.sql
-- [ ] T008 Create Todo entity with fields mapped to sys_todo in backend/src/main/java/.../entity/Todo.java
-- [ ] T009 [P] Create priority and status enum definitions in backend/src/main/java/.../entity/TodoPriority.java and backend/src/main/java/.../entity/TodoStatus.java
-- [ ] T010 [P] Create unified API response wrapper in backend/src/main/java/.../common/ApiResult.java
-- [ ] T011 [P] Create paginated response wrapper in backend/src/main/java/.../vo/PageResult.java
-- [ ] T012 [P] Create business exception type in backend/src/main/java/.../common/exception/BusinessException.java
-- [ ] T013 Create global exception handler with structured error responses in backend/src/main/java/.../common/exception/GlobalExceptionHandler.java
-- [ ] T014 Create TodoMapper interface named TodoMapper in backend/src/main/java/.../mapper/TodoMapper.java
-- [ ] T015 Create ITodoService interface in backend/src/main/java/.../service/ITodoService.java
-- [ ] T016 Create TodoServiceImpl skeleton with logger and service-level method comments in backend/src/main/java/.../service/impl/TodoServiceImpl.java
-- [ ] T017 Create TodoController skeleton with REST route prefix in backend/src/main/java/.../controller/TodoController.java
-- [ ] T018 Create frontend Todo API type definitions and request wrapper skeleton in frontend/src/api/todo.ts
-- [ ] T019 Create Pinia todo store skeleton for list state, filters, pagination, and loading state in frontend/src/stores/todo.ts
+- [x] T007 Create sys_todo table SQL with explicit columns, constraints, and indexes in database/migrations/V001__create_sys_todo.sql
+- [x] T008 Create Todo entity with fields mapped to sys_todo in backend/src/main/java/.../entity/Todo.java
+- [x] T009 [P] Create priority and status enum definitions in backend/src/main/java/.../entity/TodoPriority.java and backend/src/main/java/.../entity/TodoStatus.java
+- [x] T010 [P] Create unified API response wrapper in backend/src/main/java/.../common/ApiResult.java
+- [x] T011 [P] Create paginated response wrapper in backend/src/main/java/.../vo/PageResult.java
+- [x] T012 [P] Create business exception type in backend/src/main/java/.../common/exception/BusinessException.java
+- [x] T013 Create global exception handler with structured error responses in backend/src/main/java/.../common/exception/GlobalExceptionHandler.java
+- [x] T014 Create TodoMapper interface named TodoMapper in backend/src/main/java/.../mapper/TodoMapper.java
+- [x] T015 Create ITodoService interface in backend/src/main/java/.../service/ITodoService.java
+- [x] T016 Create TodoServiceImpl skeleton with logger and service-level method comments in backend/src/main/java/.../service/impl/TodoServiceImpl.java
+- [x] T017 Create TodoController skeleton with REST route prefix in backend/src/main/java/.../controller/TodoController.java
+- [x] T018 Create frontend Todo API type definitions and request wrapper skeleton in frontend/src/api/todo.ts
+- [x] T019 Create Pinia todo store skeleton for list state, filters, pagination, and loading state in frontend/src/stores/todo.ts
 
 **Checkpoint**: Foundation ready. User story implementation can now begin.
 
@@ -66,20 +66,20 @@ for service/controller flows, and quickstart.md captures manual end-to-end valid
 
 ### Verification for User Story 1
 
-- [ ] T020 [P] [US1] Add backend service tests for valid create, missing title, missing priority, and default status in backend/src/test/java/.../service/TodoServiceCreateTest.java
-- [ ] T021 [P] [US1] Add backend controller tests for POST /api/todos unified response and validation errors in backend/src/test/java/.../controller/TodoControllerCreateTest.java
+- [x] T020 [P] [US1] Add backend service tests for valid create, missing title, missing priority, and default status in backend/src/test/java/.../service/TodoServiceCreateTest.java
+- [x] T021 [P] [US1] Add backend controller tests for POST /api/todos unified response and validation errors in backend/src/test/java/.../controller/TodoControllerCreateTest.java
 
 ### Implementation for User Story 1
 
-- [ ] T022 [P] [US1] Create TodoCreateRequest DTO with validation annotations in backend/src/main/java/.../dto/TodoCreateRequest.java
-- [ ] T023 [P] [US1] Create TodoVO response object in backend/src/main/java/.../vo/TodoVO.java
-- [ ] T024 [US1] Implement @Transactional createTodo business logic with comments and structured logs in backend/src/main/java/.../service/impl/TodoServiceImpl.java
-- [ ] T025 [US1] Implement POST /api/todos endpoint returning ApiResult<TodoVO> in backend/src/main/java/.../controller/TodoController.java
-- [ ] T026 [US1] Implement createTodo request method in frontend/src/api/todo.ts
-- [ ] T027 [P] [US1] Create Element Plus TodoFormDialog component using <script setup lang="ts"> in frontend/src/components/TodoFormDialog.vue
-- [ ] T028 [US1] Wire create action and list refresh in frontend/src/stores/todo.ts
-- [ ] T029 [US1] Add create flow to todo page in frontend/src/pages/TodoList.vue
-- [ ] T030 [US1] Record create verification result in specs/001-todo-core/quickstart.md
+- [x] T022 [P] [US1] Create TodoCreateRequest DTO with validation annotations in backend/src/main/java/.../dto/TodoCreateRequest.java
+- [x] T023 [P] [US1] Create TodoVO response object in backend/src/main/java/.../vo/TodoVO.java
+- [x] T024 [US1] Implement @Transactional createTodo business logic with comments and structured logs in backend/src/main/java/.../service/impl/TodoServiceImpl.java
+- [x] T025 [US1] Implement POST /api/todos endpoint returning ApiResult<TodoVO> in backend/src/main/java/.../controller/TodoController.java
+- [x] T026 [US1] Implement createTodo request method in frontend/src/api/todo.ts
+- [x] T027 [P] [US1] Create Element Plus TodoFormDialog component using <script setup lang="ts"> in frontend/src/components/TodoFormDialog.vue
+- [x] T028 [US1] Wire create action and list refresh in frontend/src/stores/todo.ts
+- [x] T029 [US1] Add create flow to todo page in frontend/src/pages/TodoList.vue
+- [x] T030 [US1] Record create verification result in specs/001-todo-core/quickstart.md
 
 **Checkpoint**: User Story 1 is complete and independently testable.
 
@@ -93,20 +93,20 @@ for service/controller flows, and quickstart.md captures manual end-to-end valid
 
 ### Verification for User Story 2
 
-- [ ] T031 [P] [US2] Add backend service tests for update content, complete transition, already-completed idempotency, and missing todo in backend/src/test/java/.../service/TodoServiceUpdateTest.java
-- [ ] T032 [P] [US2] Add backend controller tests for PUT /api/todos/{id} and PATCH /api/todos/{id}/complete in backend/src/test/java/.../controller/TodoControllerUpdateTest.java
+- [x] T031 [P] [US2] Add backend service tests for update content, complete transition, already-completed idempotency, and missing todo in backend/src/test/java/.../service/TodoServiceUpdateTest.java
+- [x] T032 [P] [US2] Add backend controller tests for PUT /api/todos/{id} and PATCH /api/todos/{id}/complete in backend/src/test/java/.../controller/TodoControllerUpdateTest.java
 
 ### Implementation for User Story 2
 
-- [ ] T033 [P] [US2] Create TodoUpdateRequest DTO with validation annotations in backend/src/main/java/.../dto/TodoUpdateRequest.java
-- [ ] T034 [US2] Implement @Transactional updateTodo business logic with comments, not-found handling, and structured logs in backend/src/main/java/.../service/impl/TodoServiceImpl.java
-- [ ] T035 [US2] Implement @Transactional completeTodo business logic with idempotent completed handling in backend/src/main/java/.../service/impl/TodoServiceImpl.java
-- [ ] T036 [US2] Implement PUT /api/todos/{id} and PATCH /api/todos/{id}/complete endpoints in backend/src/main/java/.../controller/TodoController.java
-- [ ] T037 [US2] Implement updateTodo and completeTodo request methods in frontend/src/api/todo.ts
-- [ ] T038 [US2] Wire edit and complete actions in frontend/src/stores/todo.ts
-- [ ] T039 [US2] Add edit and complete UI actions using Element Plus controls in frontend/src/pages/TodoList.vue
-- [ ] T040 [US2] Reuse TodoFormDialog for edit mode in frontend/src/components/TodoFormDialog.vue
-- [ ] T041 [US2] Record update and complete verification result in specs/001-todo-core/quickstart.md
+- [x] T033 [P] [US2] Create TodoUpdateRequest DTO with validation annotations in backend/src/main/java/.../dto/TodoUpdateRequest.java
+- [x] T034 [US2] Implement @Transactional updateTodo business logic with comments, not-found handling, and structured logs in backend/src/main/java/.../service/impl/TodoServiceImpl.java
+- [x] T035 [US2] Implement @Transactional completeTodo business logic with idempotent completed handling in backend/src/main/java/.../service/impl/TodoServiceImpl.java
+- [x] T036 [US2] Implement PUT /api/todos/{id} and PATCH /api/todos/{id}/complete endpoints in backend/src/main/java/.../controller/TodoController.java
+- [x] T037 [US2] Implement updateTodo and completeTodo request methods in frontend/src/api/todo.ts
+- [x] T038 [US2] Wire edit and complete actions in frontend/src/stores/todo.ts
+- [x] T039 [US2] Add edit and complete UI actions using Element Plus controls in frontend/src/pages/TodoList.vue
+- [x] T040 [US2] Reuse TodoFormDialog for edit mode in frontend/src/components/TodoFormDialog.vue
+- [x] T041 [US2] Record update and complete verification result in specs/001-todo-core/quickstart.md
 
 **Checkpoint**: User Stories 1 and 2 work independently.
 
@@ -120,17 +120,17 @@ for service/controller flows, and quickstart.md captures manual end-to-end valid
 
 ### Verification for User Story 3
 
-- [ ] T042 [P] [US3] Add backend service tests for soft delete, missing todo, and excluded deleted rows in backend/src/test/java/.../service/TodoServiceDeleteTest.java
-- [ ] T043 [P] [US3] Add backend controller tests for DELETE /api/todos/{id} unified response in backend/src/test/java/.../controller/TodoControllerDeleteTest.java
+- [x] T042 [P] [US3] Add backend service tests for soft delete, missing todo, and excluded deleted rows in backend/src/test/java/.../service/TodoServiceDeleteTest.java
+- [x] T043 [P] [US3] Add backend controller tests for DELETE /api/todos/{id} unified response in backend/src/test/java/.../controller/TodoControllerDeleteTest.java
 
 ### Implementation for User Story 3
 
-- [ ] T044 [US3] Implement @Transactional deleteTodo soft-delete business logic with comments and structured logs in backend/src/main/java/.../service/impl/TodoServiceImpl.java
-- [ ] T045 [US3] Implement DELETE /api/todos/{id} endpoint returning unified success response in backend/src/main/java/.../controller/TodoController.java
-- [ ] T046 [US3] Implement deleteTodo request method in frontend/src/api/todo.ts
-- [ ] T047 [US3] Wire delete action and page correction after delete in frontend/src/stores/todo.ts
-- [ ] T048 [US3] Add Element Plus delete confirmation flow in frontend/src/pages/TodoList.vue
-- [ ] T049 [US3] Record delete verification result in specs/001-todo-core/quickstart.md
+- [x] T044 [US3] Implement @Transactional deleteTodo soft-delete business logic with comments and structured logs in backend/src/main/java/.../service/impl/TodoServiceImpl.java
+- [x] T045 [US3] Implement DELETE /api/todos/{id} endpoint returning unified success response in backend/src/main/java/.../controller/TodoController.java
+- [x] T046 [US3] Implement deleteTodo request method in frontend/src/api/todo.ts
+- [x] T047 [US3] Wire delete action and page correction after delete in frontend/src/stores/todo.ts
+- [x] T048 [US3] Add Element Plus delete confirmation flow in frontend/src/pages/TodoList.vue
+- [x] T049 [US3] Record delete verification result in specs/001-todo-core/quickstart.md
 
 **Checkpoint**: User Stories 1 through 3 work independently.
 
@@ -144,20 +144,20 @@ for service/controller flows, and quickstart.md captures manual end-to-end valid
 
 ### Verification for User Story 4
 
-- [ ] T050 [P] [US4] Add backend service tests for status filter, priority filter, combined filters, page reset assumptions, and stable ordering in backend/src/test/java/.../service/TodoServiceListTest.java
-- [ ] T051 [P] [US4] Add backend controller tests for GET /api/todos query validation and paginated unified response in backend/src/test/java/.../controller/TodoControllerListTest.java
-- [ ] T052 [P] [US4] Add frontend store tests for filters, page size 10, and pagination state in frontend/tests/todo-store.spec.ts
+- [x] T050 [P] [US4] Add backend service tests for status filter, priority filter, combined filters, page reset assumptions, and stable ordering in backend/src/test/java/.../service/TodoServiceListTest.java
+- [x] T051 [P] [US4] Add backend controller tests for GET /api/todos query validation and paginated unified response in backend/src/test/java/.../controller/TodoControllerListTest.java
+- [x] T052 [P] [US4] Add frontend store tests for filters, page size 10, and pagination state in frontend/tests/todo-store.spec.ts
 
 ### Implementation for User Story 4
 
-- [ ] T053 [P] [US4] Create TodoPageQuery DTO with status, priority, page, and pageSize validation in backend/src/main/java/.../dto/TodoPageQuery.java
-- [ ] T054 [US4] Implement listTodos query logic with deleted filter, optional filters, stable ordering, and page size cap in backend/src/main/java/.../service/impl/TodoServiceImpl.java
-- [ ] T055 [US4] Implement GET /api/todos endpoint returning ApiResult<PageResult<TodoVO>> in backend/src/main/java/.../controller/TodoController.java
-- [ ] T056 [US4] Implement listTodos request method and query types in frontend/src/api/todo.ts
-- [ ] T057 [P] [US4] Create Element Plus TodoFilterBar component using <script setup lang="ts"> in frontend/src/components/TodoFilterBar.vue
-- [ ] T058 [US4] Implement filter, pagination, page reset, and list loading actions in frontend/src/stores/todo.ts
-- [ ] T059 [US4] Render Element Plus table, filters, empty state, and pagination in frontend/src/pages/TodoList.vue
-- [ ] T060 [US4] Record filter and pagination verification result in specs/001-todo-core/quickstart.md
+- [x] T053 [P] [US4] Create TodoPageQuery DTO with status, priority, page, and pageSize validation in backend/src/main/java/.../dto/TodoPageQuery.java
+- [x] T054 [US4] Implement listTodos query logic with deleted filter, optional filters, stable ordering, and page size cap in backend/src/main/java/.../service/impl/TodoServiceImpl.java
+- [x] T055 [US4] Implement GET /api/todos endpoint returning ApiResult<PageResult<TodoVO>> in backend/src/main/java/.../controller/TodoController.java
+- [x] T056 [US4] Implement listTodos request method and query types in frontend/src/api/todo.ts
+- [x] T057 [P] [US4] Create Element Plus TodoFilterBar component using <script setup lang="ts"> in frontend/src/components/TodoFilterBar.vue
+- [x] T058 [US4] Implement filter, pagination, page reset, and list loading actions in frontend/src/stores/todo.ts
+- [x] T059 [US4] Render Element Plus table, filters, empty state, and pagination in frontend/src/pages/TodoList.vue
+- [x] T060 [US4] Record filter and pagination verification result in specs/001-todo-core/quickstart.md
 
 **Checkpoint**: All user stories are independently functional.
 
@@ -167,12 +167,12 @@ for service/controller flows, and quickstart.md captures manual end-to-end valid
 
 **Purpose**: Validate the whole feature against constitution, contracts, and quickstart.
 
-- [ ] T061 [P] Update OpenAPI contract examples for create, update, complete, delete, and list in specs/001-todo-core/contracts/openapi.yaml
-- [ ] T062 [P] Add SQL reconciliation and rollback notes to database/migrations/V001__create_sys_todo.sql
-- [ ] T063 Review all service methods for purpose/input/output comments and structured INFO/WARN/ERROR logs in backend/src/main/java/.../service/impl/TodoServiceImpl.java
-- [ ] T064 Review all write methods for @Transactional coverage in backend/src/main/java/.../service/impl/TodoServiceImpl.java
-- [ ] T065 Run backend tests and record command/result in specs/001-todo-core/quickstart.md
-- [ ] T066 Run frontend tests or documented manual frontend validation and record result in specs/001-todo-core/quickstart.md
+- [x] T061 [P] Update OpenAPI contract examples for create, update, complete, delete, and list in specs/001-todo-core/contracts/openapi.yaml
+- [x] T062 [P] Add SQL reconciliation and rollback notes to database/migrations/V001__create_sys_todo.sql
+- [x] T063 Review all service methods for purpose/input/output comments and structured INFO/WARN/ERROR logs in backend/src/main/java/.../service/impl/TodoServiceImpl.java
+- [x] T064 Review all write methods for @Transactional coverage in backend/src/main/java/.../service/impl/TodoServiceImpl.java
+- [x] T065 Run backend tests and record command/result in specs/001-todo-core/quickstart.md
+- [x] T066 Run frontend tests or documented manual frontend validation and record result in specs/001-todo-core/quickstart.md
 - [ ] T067 Run full quickstart CRUD validation and record final evidence in specs/001-todo-core/quickstart.md
 
 ---
