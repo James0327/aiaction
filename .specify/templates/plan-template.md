@@ -31,7 +31,26 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **Minimal change**: Plan identifies the smallest coherent implementation and calls out any
+  broader best-practice option separately.
+- **Layer boundaries**: Controller/API, service/business logic, and repository/data access
+  responsibilities are assigned to concrete paths without mixing concerns.
+- **Backend architecture**: Backend paths follow Controller -> Service -> Mapper; entity classes
+  live under an `entity` package; all create/update/delete service operations use `@Transactional`.
+- **Naming conventions**: Java classes use PascalCase, service interfaces use `I{Entity}Service`,
+  and Mapper interfaces use `{Entity}Mapper`.
+- **Frontend conventions**: Vue components use `<script setup lang="ts">`, Element Plus is the UI
+  component library, and Todo API calls are centralized in `api/todo.ts`.
+- **REST contract**: Frontend and backend communicate through RESTful APIs using the unified success
+  shape `{ code: 200, message: "success", data: ... }`.
+- **Business comments and logging**: Core business paths list where purpose/input/output comments
+  and structured INFO/WARN/ERROR logs will be added or reused.
+- **Validation and exceptions**: Boundary validation, business exceptions, system exceptions, and
+  safe error context are specified.
+- **Verification**: Each user story has an independent verification path with automated tests where
+  practical, or documented manual validation when automation is not feasible.
+- **Data safety**: If data or SQL is involved, explicit columns, join keys, NULL/time boundaries,
+  idempotency, reconciliation, rollback, and monitoring impacts are addressed.
 
 ## Project Structure
 
@@ -71,16 +90,18 @@ tests/
 # [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
 backend/
 ├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
+│   ├── controller/
+│   ├── service/
+│   ├── mapper/
+│   └── entity/
 └── tests/
 
 frontend/
 ├── src/
+│   ├── api/
+│   │   └── todo.ts
 │   ├── components/
-│   ├── pages/
-│   └── services/
+│   └── pages/
 └── tests/
 
 # [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)

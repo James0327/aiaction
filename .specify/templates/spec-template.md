@@ -74,6 +74,10 @@
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- What input validation failures are expected at controller/API or service boundaries?
+- Which recoverable conditions require WARN logs, and which failures require ERROR logs?
+- Which operations create, update, or delete data and therefore require transactional service flows?
+- Which frontend states require Element Plus components and centralized `api/todo.ts` calls?
 
 ## Requirements *(mandatory)*
 
@@ -89,16 +93,21 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-006**: System MUST validate [boundary inputs] and return clear business-safe errors
+- **FR-007**: System MUST record structured logs for [important business operation/result]
+- **FR-008**: System MUST expose RESTful APIs with unified responses shaped as `{ code: 200, message: "success", data: ... }`
+- **FR-009**: System MUST route frontend Todo API calls through `api/todo.ts`
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-010**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
+- **FR-011**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
+- **Data Safety Notes**: [Explicit NULL handling, time boundaries, uniqueness, idempotency, and reconciliation needs]
 
 ## Success Criteria *(mandatory)*
 
